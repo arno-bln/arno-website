@@ -1,0 +1,102 @@
+// Mobile / narrow viewport overrides
+
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: 55vh auto;
+  }
+  .hero-photo::after {
+    background: linear-gradient(to bottom, transparent 55%, var(--bg) 100%);
+  }
+  .hero-content { padding: 2rem 2rem 4rem; }
+  .hero-name { font-size: clamp(20px, 5.5vw, 36px); }
+
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(2) { border-right: none; }
+  .stat:nth-child(3) { border-top: 1px solid var(--line); }
+  .stat:nth-child(4) { border-top: 1px solid var(--line); border-right: none; }
+
+  .sec-head { flex-wrap: wrap; padding: 3rem 1.5rem 2rem; gap: .8rem; }
+  .sec-desc { margin-left: 0; text-align: left; max-width: 100%; }
+
+  .proj-head { padding: 1.5rem; grid-template-columns: 3rem 1fr auto; }
+  .proj-chips { display: none; }
+  .proj-body-in { padding: 0 1.5rem 2rem; grid-template-columns: 1fr; }
+
+  .stack-body { padding: 2rem 1.5rem 3rem; }
+
+  .contact-grid { grid-template-columns: 1fr; }
+  .c-link {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    padding: 2.2rem 1.5rem;
+
+    &:last-child { border-bottom: none; }
+  }
+
+  nav { padding: .8rem 1.5rem; }
+  .nav-links { gap: 1.8rem; }
+  footer { padding: 1.2rem 1.5rem; flex-direction: column; gap: .4rem; text-align: center; }
+}
+
+// hide fixed vertical guide lines on mobile
+@media (max-width: 960px) {
+  html::before, html::after { display: none; }
+}
+
+// ── Small phones (≤ 600px) ──
+@media (max-width: 600px) {
+  // Nav: shrink gaps + font so items stay on one line
+  nav { padding: .7rem 1rem; }
+  .nav-links {
+    gap: 1rem;
+    a { font-size: .52rem; letter-spacing: .1em; }
+  }
+  .nav-num { font-size: .44rem; }
+
+  // Hero
+  .hero-photo { grid-row: 1; }
+  .hero-content { padding: 1.8rem 1.4rem 3.5rem; }
+  .hero-name { font-size: clamp(18px, 7vw, 30px); line-height: 1.4; }
+  .hero-meta { grid-template-columns: 1fr 1fr; gap: .7rem 1rem; }
+  .meta-val { font-size: .82rem; }
+  .hero-ctas { flex-direction: column; gap: .6rem; }
+  .btn { width: 100%; justify-content: center; }
+
+  // Stats: single column on very small screens
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stat { padding: 1.8rem 1.4rem; }
+  .stat-num { font-size: 2rem; }
+
+  // Sections
+  .sec-head { padding: 2.5rem 1.2rem 1.5rem; }
+  .sec-title { font-size: 1.1rem; }
+
+  // Projects
+  .proj-head { padding: 1.2rem; gap: .8rem; }
+  .proj-body-in { padding: 0 1.2rem 1.8rem; }
+
+  // Impact
+  .impact-body { grid-template-columns: 1fr; }
+  .impact-bullets, .impact-card {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    padding: 2rem 1.2rem;
+  }
+
+  // Radar
+  .radar-body { grid-template-columns: 1fr; }
+  .radar-learn { border-right: none; border-bottom: 1px solid var(--line); padding: 2rem 1.2rem; }
+  .radar-takes { padding: 2rem 1.2rem; }
+
+  // About
+  .about-body { grid-template-columns: 1fr; }
+  .about-text { border-right: none; border-bottom: 1px solid var(--line); padding: 2rem 1.2rem; }
+  .about-aside { padding: 2rem 1.2rem; }
+
+  // Contact
+  .c-link { padding: 1.8rem 1.2rem; }
+  .c-name { font-size: 1.8rem; }
+
+  footer { padding: 1rem 1.2rem; font-size: .55rem; }
+}

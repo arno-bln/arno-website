@@ -1,0 +1,50 @@
+// Reset, design tokens, document base & layout frame
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:     #08070f;
+  --fg:     #f0eeff;
+  --fg2:    rgba(240, 238, 255, 0.50);
+  --fg3:    rgba(240, 238, 255, 0.26);
+  --accent: oklch(68% 0.22 290);
+  --line:   rgba(240, 238, 255, 0.08);
+  --bebas:  'Bebas Neue', sans-serif;
+  --space:  'Space Grotesk', sans-serif;
+  --mono:   'JetBrains Mono', monospace;
+  --ease:   cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+
+  // layout frame — fixed vertical guides
+  &::before,
+  &::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgba(240, 238, 255, 0.07);
+    z-index: 9990;
+    pointer-events: none;
+  }
+  &::before { left: 2rem; }
+  &::after  { right: 2rem; }
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--space);
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+section {
+  max-width: 1440px;
+  margin-inline: auto;
+}

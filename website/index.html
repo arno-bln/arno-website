@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arno Matzpohl — Software Engineer & AI Engineer</title>
+  <meta name="description" content="Software engineer at Mercedes-Benz Tech Innovation. Building vehicle configuration infrastructure and AI tooling in production. Berlin-based.">
+  <meta name="author" content="Arno Matzpohl">
+  <link rel="canonical" href="https://arnomatzpohl.dev">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <!-- OG / social preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://arnomatzpohl.dev">
+  <meta property="og:title" content="Arno Matzpohl — Software Engineer & AI Engineer">
+  <meta property="og:description" content="Software engineer at Mercedes-Benz Tech Innovation. Building vehicle configuration infrastructure and AI tooling in production. Berlin-based.">
+  <meta property="og:image" content="https://arnomatzpohl.dev/assets/hero.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500&family=Press+Start+2P&family=Space+Grotesk:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/main.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Arno Matzpohl",
+    "url": "https://arnomatzpohl.dev",
+    "email": "arnomatzpohl.dev@gmail.com",
+    "jobTitle": "Software Engineer & AI Engineer",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Mercedes-Benz Tech Innovation GmbH"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Berlin",
+      "addressCountry": "DE"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/arno-matzpohl/",
+      "https://github.com/arno-bln",
+      "https://medium.com/@arno.matzpohl"
+    ],
+    "knowsAbout": [
+      "Kotlin", "Spring Boot", "Kubernetes", "AWS",
+      "MCP (Model Context Protocol)", "Multi-Agent Systems", "AI Engineering",
+      "TypeScript", "React", "Docker", "GitHub Actions"
+    ]
+  }
+  </script>
+  </head>
+<body>
+
+<!-- scroll progress -->
+<div id="progress"></div>
+
+<!-- top fade — makes nav readable over any content -->
+<div id="top-fade"></div>
+
+<!-- animated film grain -->
+<svg width="0" height="0" style="position:absolute;pointer-events:none;">
+  <filter id="grain-filter" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="4" stitchTiles="stitch" result="noise"></feTurbulence>
+    <feColorMatrix type="saturate" values="0" in="noise"></feColorMatrix>
+  </filter>
+</svg>
+<div id="grain-overlay"></div>
+
+<div id="cur"><span id="cur-face"><svg viewBox="0 0 20 20" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="7.5" cy="8" r="1.5" fill="currentColor"></circle>
+    <circle cx="12.5" cy="8" r="1.5" fill="currentColor"></circle>
+    <path d="M6.5 12 Q10 15.5 13.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+  </svg></span></div>
+<div id="cur-label"></div>
+
+<div id="cur-rainbow"></div>
+<div id="cur-bubble"></div>
+
+<!-- coffee scroll progress -->
+<div id="coffee-progress" aria-hidden="true">
+  <div class="cp-track"><div class="cp-fill"></div></div>
+
+  <div class="cp-stage active" style="top:0%">
+    <span class="cp-label">Green Beans</span>
+    <svg class="cp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="12" cy="12" rx="6" ry="9" transform="rotate(-30 12 12)"></ellipse>
+      <path d="M10.5 5 C13 9 11 15 10.5 19" transform="rotate(-30 12 12)"></path>
+    </svg>
+  </div>
+
+  <div class="cp-stage" style="top:25%">
+    <span class="cp-label">Roasting</span>
+    <svg class="cp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22 C8 22 6 19 6 16 C6 12 8.5 8.5 11 6 C11.5 8 13 9 14 8 C16.5 11 18 14 18 16 C18 19 16 22 12 22Z"></path>
+    </svg>
+  </div>
+
+  <div class="cp-stage" style="top:50%">
+    <span class="cp-label">Grinding</span>
+    <svg class="cp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="12" cy="12" r="4"></circle>
+      <circle cx="12" cy="12" r="9" stroke-dasharray="5.2 3"></circle>
+    </svg>
+  </div>
+
+  <div class="cp-stage" style="top:75%">
+    <span class="cp-label">Brewing</span>
+    <svg class="cp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 5 L12 18 L21 5Z"></path>
+      <line x1="12" y1="18" x2="12" y2="22"></line>
+      <line x1="8" y1="22" x2="16" y2="22"></line>
+    </svg>
+  </div>
+
+  <div class="cp-stage" style="top:100%">
+    <span class="cp-label">Served</span>
+    <svg class="cp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12 L5 19 Q5 21.5 8 21.5 L16 21.5 Q19 21.5 19 19 L19 12Z"></path>
+      <path d="M19 14 Q22.5 14 22.5 17 Q22.5 20 19 20"></path>
+      <path d="M9 10 Q9.5 8 9 6"></path>
+      <path d="M15 10 Q15.5 8 15 6"></path>
+    </svg>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <ul class="nav-links">
+    <li><a href="#about" data-nav="about"><span class="nav-num">_00</span>About</a></li>
+    <li><a href="#projects" data-nav="projects"><span class="nav-num">_01</span>Projects</a></li>
+    <li><a href="#impact" data-nav="impact"><span class="nav-num">_02</span>Impact</a></li>
+    <li><a href="#radar" data-nav="radar"><span class="nav-num">_03</span>Tech Radar</a></li>
+    <li><a href="#contact" data-nav="contact"><span class="nav-num">_04</span>Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ══════ HERO ══════ -->
+<section class="hero" data-screen-label="01 Hero">
+  <div class="hero-photo">
+    <img src="assets/hero.png" alt="Arno Matzpohl" id="heroImg">
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span></span>
+      Software Engineer · AI Engineer
+    </div>
+
+    <div class="hero-name" data-text="ARNO
+MATZPOHL">ARNO<br>MATZPOHL</div>
+
+    <div class="hero-rule"></div>
+
+    <div class="hero-meta">
+      <div>
+        <div class="meta-label">Company</div>
+        <div class="meta-val">Mercedes-Benz Tech Innovation</div>
+      </div>
+      <div>
+        <div class="meta-label">Location</div>
+        <div class="meta-val">Berlin, Germany</div>
+      </div>
+      <div>
+        <div class="meta-label">Focus</div>
+        <div class="meta-val">Kotlin · MCP · Agentic Systems</div>
+      </div>
+      <div>
+        <div class="meta-label">Since</div>
+        <div class="meta-val">2020 — present</div>
+      </div>
+    </div>
+
+    <div class="hero-ctas">
+      <a href="#projects" class="btn btn-solid">View projects</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch →</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" aria-hidden="true">
+    <span class="m-item">Mercedes-Benz Tech Innovation<span class="m-dot"></span></span>
+    <span class="m-item">Kotlin<span class="m-dot"></span></span>
+    <span class="m-item">Spring Boot<span class="m-dot"></span></span>
+    <span class="m-item">Kubernetes<span class="m-dot"></span></span>
+    <span class="m-item">GitHub Actions<span class="m-dot"></span></span>
+    <span class="m-item">Docker<span class="m-dot"></span></span>
+    <span class="m-item">MCP Protocol<span class="m-dot"></span></span>
+    <span class="m-item">Multi-Agent AI<span class="m-dot"></span></span>
+    <span class="m-item">AWS<span class="m-dot"></span></span>
+    <span class="m-item">KotlinConf<span class="m-dot"></span></span>
+    <span class="m-item">KubeCon<span class="m-dot"></span></span>
+    <span class="m-item">HumanX 2025<span class="m-dot"></span></span>
+    <span class="m-item">Berlin<span class="m-dot"></span></span>
+    <span class="m-item">Mercedes-Benz Tech Innovation<span class="m-dot"></span></span>
+    <span class="m-item">Kotlin<span class="m-dot"></span></span>
+    <span class="m-item">Spring Boot<span class="m-dot"></span></span>
+    <span class="m-item">Kubernetes<span class="m-dot"></span></span>
+    <span class="m-item">GitHub Actions<span class="m-dot"></span></span>
+    <span class="m-item">Docker<span class="m-dot"></span></span>
+    <span class="m-item">MCP Protocol<span class="m-dot"></span></span>
+    <span class="m-item">Multi-Agent AI<span class="m-dot"></span></span>
+    <span class="m-item">AWS<span class="m-dot"></span></span>
+    <span class="m-item">KotlinConf<span class="m-dot"></span></span>
+    <span class="m-item">KubeCon<span class="m-dot"></span></span>
+    <span class="m-item">HumanX 2025<span class="m-dot"></span></span>
+    <span class="m-item">Berlin<span class="m-dot"></span></span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat rv">
+    <div class="stat-num" data-count="5"><span class="n">0</span><em>+</em></div>
+    <div class="stat-lbl">Years building<br>enterprise software</div>
+  </div>
+  <div class="stat rv d1">
+    <div class="stat-num" data-count="300"><span class="n">0</span><em>+</em></div>
+    <div class="stat-lbl">Live audience<br>company AI keynote</div>
+  </div>
+  <div class="stat rv d2">
+    <div class="stat-num" data-count="7"><span class="n">0</span></div>
+    <div class="stat-lbl">Major projects<br>built &amp; delivered</div>
+  </div>
+  <div class="stat rv d3">
+    <div class="stat-num"><span class="n">}</span></div>
+    <div class="stat-lbl">Missing brace<br>in production</div>
+  </div>
+</div>
+
+<!-- ══════ ABOUT ══════ -->
+<section id="about" data-screen-label="About">
+  <div class="sec-head rv">
+    <span class="sec-num">00</span>
+    <span class="sec-title">ABOUT</span>
+    <span class="sec-desc">Code by AI, quality by me.</span>
+  </div>
+  <div class="about-body">
+    <div class="about-text rv d1">
+      <p>I'm a Software Engineer and AI Engineer at Mercedes-Benz Tech Innovation. The systems I build decide whether a dealer in South Korea, China or USA can configure the right car, whether a factory in Germany gets the correct build data or whether users across the whole globe can get informations about Mercedes-Benz new &amp; used car portfolio.</p>
+      <p>Right now I'm deep in agentic AI. Not the "we fine-tuned a model in a Jupyter notebook" kind, but enterprise MCP servers running in production, agent systems with real users, and frameworks we built from scratch because nothing off the shelf was good enough. I designed the 3A Framework to help engineering teams adopt AI without losing their minds in the process.</p>
+      <p>Away from the keyboard: I ride a motorcycle, coach engineers on AI tooling, co-organize Vibathons, and talk to rooms of 200+ people about AI. Also: Alba Berlin breaks my heart every season... but not in 2026. WE WON! Also two cats have reviewed my code and found it acceptable.</p>
+    </div>
+    <div class="about-aside rv d2">
+      <div>
+        <div class="about-aside-label">In the wild</div>
+        <div class="stack-tags">
+          <span class="stag">Motorcycle</span>
+          <span class="stag">Two cats</span>
+          <span class="stag">Alba Berlin</span>
+          <span class="stag">Gym</span>
+          <span class="stag">Cooking (rare)</span>
+        </div>
+      </div>
+      <div>
+        <div class="about-aside-label">Conferences</div>
+        <div class="stack-tags">
+          <span class="stag hi">HumanX 2026</span>
+          <span class="stag">KotlinConf 2025</span>
+          <span class="stag">Kubecon 2024</span>
+          <span class="stag">WeAreDevelopers 2023</span>
+          <span class="stag">IAA Mobility 2023</span>
+        </div>
+      </div>
+      <div>
+        <div class="about-aside-label">Currently obsessed with</div>
+        <div class="stack-tags">
+          <span class="stag hi">Agentic AI</span>
+          <span class="stag hi">MCP</span>
+          <span class="stag hi">Multi-Agent Systems</span>
+          <span class="stag hi">Mastra.AI</span>
+          <span class="stag">LLMs</span>
+          <span class="stag">A2A</span>
+          <span class="stag">Kotlin</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ PROJECTS ══════ -->
+<section id="projects" data-screen-label="01 Projects">
+  <div class="sec-head rv">
+    <span class="sec-num">01</span>
+    <span class="sec-title">PROJECTS</span>
+    <span class="sec-desc">Enterprise systems, from vehicle data infrastructure to agentic AI tooling.</span>
+  </div>
+
+  <div class="proj-row rv d2">
+    <div class="proj-head">
+      <span class="proj-num">01</span>
+      <span class="proj-name">AI Support Agent</span>
+      <div class="proj-chips">
+        <span class="proj-chip">Mastra</span>
+        <span class="proj-chip">A2A</span>
+        <span class="proj-chip">Building</span>
+      </div>
+      <div class="proj-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1h12v12M1 13L13 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+    </div>
+    <div class="proj-body">
+      <div class="proj-body-in">
+        <p class="proj-desc">Designing and building the central support agent for a car configuration support team, built on Mastra. We are starting small within one team. BUT once we prove the positive ROI, this agent will be published as a template across multiple software engineering teams in our domain. I run showcases for diverse audiences including Business Partners, Team Leads, Engineers, and Product Owners. The interest is high and people are actively pushing us to deliver. Modular connectors layer for plugging in data sources, persistent agent memory with built-in self-improvement loops, and A2A (Agent-to-Agent) protocol.</p>
+        <div class="proj-specs">
+          <div class="proj-spec"><div class="proj-spec-label">Tech</div><div class="proj-spec-val">Mastra · TypeScript · A2A · Vector memory</div></div>
+          <div class="proj-spec"><div class="proj-spec-label">Role</div><div class="proj-spec-val">Lead Engineer</div></div>
+          <div class="proj-spec"><div class="proj-spec-label">Timeline</div><div class="proj-spec-val">Q2/2026 — ongoing</div></div>
+          <div class="proj-spec"><div class="proj-spec-label">Status</div><div class="proj-spec-val">In development</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="proj-row rv d1">
+    <div class="proj-head">
+      <span class="proj-num">02</span>
+      <span class="proj-name">Mercedes-Benz Vehicle Configuration Backend</span>
+      <div class="proj-chips">
+        <span class="proj-chip">Kotlin</span>
+        <span class="proj-chip">Spring Boot</span>
+        <span class="proj-chip">K8s</span>
+      </div>
+      <div class="proj-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1h12v12M1 13L13 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+    </div>
+    <div class="proj-body">
+      <div class="proj-body-in">
+        <p class="proj-desc">The single source of truth for Mercedes-Benz vehicle configuration data at enterprise scale. Serves dealer systems, the official website, car ordering workflows, and dozens of downstream background services across the whole world. We manage billions of requests per year and enable clean, unified data for all systems. We deliver billions of configuration permutations across the whole globe for everyone and make sure all cars are buildable based on multiple rule sets. From prices and buildability to technical details, we deliver it. Core responsibilities: data polishing and enrichment pipelines, caching architecture, and real-time API reliability under high load.</p>
+        <div class="proj-specs">
+          <div class="proj-spec"><div class="proj-spec-label">Tech</div><div class="proj-spec-val">Kotlin · Spring Boot · Kubernetes · Docker · GitHub Actions · Hazelcast · AWS</div></div>
+          <div class="proj-spec"><div class="proj-spec-label">Scope</div><div class="proj-spec-val">Dealer systems · Web · Factory planning · Car ordering · Global</div></div>
+          <div class="proj-spec"><div class="proj-spec-label">Timeline</div><div class="proj-spec-val">Q3/2023 — ongoing</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="proj-row rv d2">
+    <div class="proj-head">
+      <span class="proj-num">03</span>
+      <span class="proj-name">Mercedes-Benz Central MCP Server</span>
+      <div class="proj-chips">
+        <span class="proj-chip">TypeScript</span>
+        <span class="proj-chip">MCP</span>
+        <span class="proj-chip">Redis</span>
+      </div>
+      <div class="proj-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1h12v12M1 13L13 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+    </div>
+    <div class="proj-body">
+      <div class="proj-body-in">
+        <p class="proj-desc">From a POC to a enterprise product supported and maintained by my whole team. Built and shipped one of the first officially approved and scalable Model Context Protocol servers inside Mercedes-Benz. What started this proof of concept in 2025 and now it's a fully end-to-end AI product, serving data globally to multiple products and teams. Token and cost efficiency is priority no. 1 and handled centrally, so consumers can enjoy our MCP without fear of hidden costs. Ownership covers clean architecture, coding, onboarding consumers, showcases, cloud infrastructure, and stakeholder management. Now enabling new AI products and AI agents to query live vehicle configuration data in real-time.</p>
+        <div class="proj-specs">
+          <div class="proj-spec"><div class="proj-spec-label">Tech</div><div class="proj-spec-val">TypeScript · MCP Library · Redis · Authentication · AWS · TOON</div></div>
+          <div class="proj-spec"><div class="proj-spec-label">Role</div><div class="proj-spec-val">Lead Engineer · Product Owner</div></div>
+          <div class="proj-spec"><div class="proj-spec-label">Timeline</div><div class="proj-spec-val">Q4/2025 — ongoing</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="proj-row rv d3">
+    <div class="proj-head">
+      <span class="proj-num">04</span>
+      <span class="proj-name">Shadow Validation Engine</span>
+      <div class="proj-chips">
+        <span class="proj-chip">Kotlin</span>
+        <span class="proj-chip">DataDog</span>
+        <span class="proj-chip">Production</span>
+      </div>
+      <div class="proj-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1h12v12M1 13L13 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+    </div>
+    <div class="proj-body">
+      <div class="proj-body-in">
+        <p class="proj-desc">Designed and own a zero-risk production validation system that runs a new data source in parallel to legacy on every live API request, without ever touching the response. Differences are calculated in real-time, logged, and visualized on live dashboards. Fully configurable by market, vehicle model, and user segment. Real user traffic. Zero production risk. The system actively supports Mercedes-Benz software go-lives across multiple markets worldwide, and I am currently working on automating configuration adjustments based on the validation results.</p>
+        <div class="proj-specs">
+          <div class="proj-spec"><div class="proj-spec-label">Tech</div><div class="proj-spec-val">Kotlin · Spring Boot · DataDog</div></div>
+          <div class="proj-spec"><div class="proj-spec-label">Role</div><div class="proj-spec-val">Lead Engineer</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="proj-row rv d4">
+    <div class="proj-head">
+      <span class="proj-num">05</span>
+      <span class="proj-name">Enterprise Datadog Webhook Platform</span>
+      <div class="proj-chips">
+        <span class="proj-chip">Datadog</span>
+        <span class="proj-chip">TypeScript</span>
+        <span class="proj-chip">Webhooks</span>
+      </div>
+      <div class="proj-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1h12v12M1 13L13 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+    </div>
+    <div class="proj-body">
+      <div class="proj-body-in">
+        <p class="proj-desc">My final project for my degree: a self-service platform, built as a plugin for the company's central internal developer platform, where teams across the organization create and manage webhooks for any internal service. Hooks plug directly into monitoring dashboards, so engineers and on-call teams receive incident alerts in whatever channel they prefer: ServiceNow, MS Teams, or Mattermost. Used by a large, cross-departmental user group. I focus on development and infrastructure, while showcases and onboarding sessions are run by colleagues I trained on the tooling, so we can scale it together across Mercedes-Benz.</p>
+        <div class="proj-specs">
+          <div class="proj-spec"><div class="proj-spec-label">Tech</div><div class="proj-spec-val">Datadog · TypeScript · Webhooks · Developer Platform Plugin · User Access Management</div></div>
+          <div class="proj-spec"><div class="proj-spec-label">Role</div><div class="proj-spec-val">Software Engineer</div></div>
+          <div class="proj-spec"><div class="proj-spec-label">Scope</div><div class="proj-spec-val">Global alerting management</div></div>
+          <div class="proj-spec"><div class="proj-spec-label">Timeline</div><div class="proj-spec-val">Q3/2022 — ongoing</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="proj-row rv d1">
+    <div class="proj-head">
+      <span class="proj-num">06</span>
+      <span class="proj-name">EV Route Energy Prediction</span>
+      <div class="proj-chips">
+        <span class="proj-chip">Data Pipeline</span>
+        <span class="proj-chip">Prediction</span>
+        <span class="proj-chip">EV</span>
+      </div>
+      <div class="proj-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1h12v12M1 13L13 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+    </div>
+    <div class="proj-body">
+      <div class="proj-body-in">
+        <p class="proj-desc">Worked on a team predicting electric energy consumption for planned routes by fusing heterogeneous real-time signals: weather conditions, street topology, battery temperature, vehicle load, passenger weight, driving profile, and more. Every source adds precision, and the model collapses them into a single, actionable range estimate for the driver.</p>
+        <div class="proj-specs">
+          <div class="proj-spec"><div class="proj-spec-label">Tech</div><div class="proj-spec-val">Multi-source data pipelines · Predictive models</div></div>
+          <div class="proj-spec"><div class="proj-spec-label">Domain</div><div class="proj-spec-val">Electric vehicles · Mobility data</div></div>
+          <div class="proj-spec"><div class="proj-spec-label">Timeline</div><div class="proj-spec-val">2022</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="proj-row rv d2">
+    <div class="proj-head">
+      <span class="proj-num">07</span>
+      <span class="proj-name">Mercedes-Benz Sales Platform Feedback App</span>
+      <div class="proj-chips">
+        <span class="proj-chip">React</span>
+        <span class="proj-chip">Spring Boot</span>
+        <span class="proj-chip">TypeScript</span>
+      </div>
+      <div class="proj-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1h12v12M1 13L13 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+    </div>
+    <div class="proj-body">
+      <div class="proj-body-in">
+        <p class="proj-desc">Built a feedback platform embedded across the central Mercedes-Benz Sales Platform, allowing any user to submit feedback, opinions, or suggestions directly from within any sub-app or page. The experience is seamless and consistent throughout the whole platform. Users can later revisit and review their submitted feedback. Product Owners get a dedicated admin dashboard to manage, filter, and analyse all incoming responses, including statistics and a built-in chat to follow up with feedback submitters directly.</p>
+        <div class="proj-specs">
+          <div class="proj-spec"><div class="proj-spec-label">Tech</div><div class="proj-spec-val">React · TypeScript · Mercedes-Benz UI Library · Java · Spring Boot</div></div>
+          <div class="proj-spec"><div class="proj-spec-label">Role</div><div class="proj-spec-val">Trainee Developer</div></div>
+          <div class="proj-spec"><div class="proj-spec-label">Timeline</div><div class="proj-spec-val">2020 — 2022</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+
+<!-- ══════ IMPACT ══════ -->
+<section id="impact" data-screen-label="02 Impact">
+  <div class="sec-head rv">
+    <span class="sec-num">02</span>
+    <span class="sec-title">IMPACT</span>
+    <span class="sec-desc">Culture, Coaching, frameworks, and sharing.</span>
+  </div>
+
+  <div class="impact-body rv d1">
+    <div class="impact-bullets">
+      <div class="impact-bullets-label">Highlights</div>
+      <div class="impact-bullets-text">AI coach to engineers &amp; non-technical colleagues &nbsp;·&nbsp; Vibathons across departments &nbsp;·&nbsp; 250–300 live audience on my AI talk in a other department &nbsp;·&nbsp; Mercedes-Benz CEO office Vibathon</div>
+    </div>
+    <div class="impact-card rv d2">
+      <div class="impact-card-label">AI Adoption Program</div>
+      <div class="impact-card-text">Co-designing the AI adoption program for software engineers at Mercedes-Benz. We develop coaching sessions and workshops covering AI coding setups, our internal AI ecosystem, best practices, and security conventions.</div>
+    </div>
+    <div class="impact-card rv d3">
+      <div class="impact-card-label">3A Framework — Agile AI Adoption</div>
+      <div class="impact-card-text">Developed an Agile AI Adoption Framework (3A) in early 2026 to drive healthy AI adoption within engineering teams. It keeps focus on what matters, filters out the noise, and supports the journey from POC to production. Lightweight and adaptable by design — now adopted and evolved by multiple teams.</div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ══════ RADAR ══════ -->
+<section id="radar" data-screen-label="03 Tech Radar">
+  <div class="sec-head rv">
+    <span class="sec-num">03</span>
+    <span class="sec-title">RADAR</span>
+    <span class="sec-desc"></span>
+  </div>
+  <div class="radar-body">
+    <div class="radar-learn rv d1">
+      <div class="radar-col-title">Tech Stack</div>
+      <div>
+        <div class="stack-cat-label">Backend</div>
+        <div class="stack-tags">
+          <span class="stag hi">Kotlin</span>
+          <span class="stag hi">Spring Boot</span>
+          <span class="stag">Gradle</span>
+          <span class="stag">Java</span>
+          <span class="stag">Node.js</span>
+          <span class="stag hi">TypeScript</span>
+        </div>
+      </div>
+      <div>
+        <div class="stack-cat-label">Cloud & DevOps</div>
+        <div class="stack-tags">
+          <span class="stag">AWS</span>
+          <span class="stag hi">Kubernetes</span>
+          <span class="stag">Docker</span>
+          <span class="stag hi">GitHub Actions</span>
+          <span class="stag">CI/CD</span>
+        </div>
+      </div>
+      <div>
+        <div class="stack-cat-label">AI & Agents</div>
+        <div class="stack-tags">
+          <span class="stag hi">MCP Protocol</span>
+          <span class="stag hi">Multi-Agent Systems</span>
+          <span class="stag hi">Mastra.AI</span>
+          <span class="stag">A2A</span>
+          <span class="stag">HITL</span>
+          <span class="stag">LLMs</span>
+          <span class="stag">Local LLMs</span>
+          <span class="stag">n8n</span>
+          <span class="stag hi">GitHub Copilot</span>
+        </div>
+      </div>
+      <div>
+        <div class="stack-cat-label">Testing</div>
+        <div class="stack-tags">
+          <span class="stag">JUnit</span>
+          <span class="stag">Mutation Testing (Pitest)</span>
+          <span class="stag">Pact</span>
+        </div>
+      </div>
+      <div>
+        <div class="stack-cat-label">Data & Messaging</div>
+        <div class="stack-tags">
+          <span class="stag">Redis</span>
+          <span class="stag">PostgreSQL</span>
+          <span class="stag">REST APIs</span>
+          <span class="stag">Neo4j</span>
+          <span class="stag">pgvector</span>
+        </div>
+      </div>
+      <div>
+        <div class="stack-cat-label">Tools</div>
+        <div class="stack-tags">
+          <span class="stag">Git</span>
+          <span class="stag">Datadog</span>
+          <span class="stag">GitHub</span>
+        </div>
+      </div>
+      <div>
+        <div class="stack-cat-label">Frontend</div>
+        <div class="stack-tags">
+          <span class="stag">TypeScript</span>
+          <span class="stag">React</span>
+          <span class="stag">Node.js</span>
+          <span class="stag">NPM</span>
+          <span class="stag">Usability Tests</span>
+          <span class="stag">UX Design</span>
+        </div>
+      </div>
+    </div>
+    <div class="radar-takes rv d2">
+      <div class="radar-col-title">Hot Takes</div>
+      <div class="radar-take">
+        <div class="radar-take-meta">
+          <span class="radar-take-num">01</span>
+          <span class="radar-take-date">May 2026</span>
+        </div>
+        <p class="radar-take-text"><strong>AI is being used to manipulate people.</strong> Information gets withheld or deliberately framed. The motives can be political or corporate. Companies are increasingly trying to influence the training data of models to shape what they say. Ask a Chinese LLM and a US LLM who the best president is. You will get different answers.</p>
+      </div>
+      <div class="radar-take">
+        <div class="radar-take-meta">
+          <span class="radar-take-num">02</span>
+          <span class="radar-take-date">Mar 2026</span>
+        </div>
+        <p class="radar-take-text"><strong>Local LLMs are the future.</strong> You keep your data, your control, and your company knowledge to yourself instead of handing it to someone else. Lower latency, lower costs. Local LLMs will become significantly more relevant and widely used by early 2027.</p>
+      </div>
+      <div class="radar-take">
+        <div class="radar-take-meta">
+          <span class="radar-take-num">03</span>
+          <span class="radar-take-date">Feb 2026</span>
+        </div>
+        <p class="radar-take-text"><strong>AI is so insanely expensive that we should expect massive price hikes by mid 2026 at the latest.</strong> Companies will cancel subscriptions or heavily restrict usage. Token efficiency is not a nice-to-have anymore. Figure it out now before it hits you without preparation. Costs will explode and the pressure will rise to actually become more productive through AI or build something genuinely useful. Not just videos of Will Smith eating spaghetti.</p>
+      </div>
+      <div class="radar-take">
+        <div class="radar-take-meta">
+          <span class="radar-take-num">04</span>
+          <span class="radar-take-date">Jan 2026</span>
+        </div>
+        <p class="radar-take-text"><strong>Major AI companies will be forced to limit access due to politics or hardware constraints.</strong> Entire models could be shut down or made unavailable for specific nations. We should seriously consider running models ourselves to stay in control. Local LLMs are not a niche. They are the future.<span class="radar-take-update"> Update Jun 2026: Claude Fable 5 by Anthropic was taken offline on June 12 due to new US export controls. Back online worldwide July 1.</span></p>
+      </div>
+      <div class="radar-take">
+        <div class="radar-take-meta">
+          <span class="radar-take-num">05</span>
+          <span class="radar-take-date">Dec 2025</span>
+        </div>
+        <p class="radar-take-text"><strong>We are heading into serious security problems.</strong> LLMs are becoming capable enough to find and exploit zero-day vulnerabilities at scale. This has already started, but it will grow massively. We should be building automated pipeline loops that can detect and patch security issues before they are exploited. Preparation now, not reaction later.</p>
+      </div>
+      <div class="radar-take">
+        <div class="radar-take-meta">
+          <span class="radar-take-num">06</span>
+          <span class="radar-take-date">Oct 2025</span>
+        </div>
+        <p class="radar-take-text"><strong>Companies will race to make their data AI-ready.</strong> There will be a feverish push to provide perfect context for LLMs: for internal services, but mainly to get their own products discovered and promoted in AI chats on their own websites, Google Gemini search, and ChatGPT. AI visibility will become a central strategic focus.</p>
+      </div>
+      <div class="radar-take">
+        <div class="radar-take-meta">
+          <span class="radar-take-num">07</span>
+          <span class="radar-take-date">Apr 2024</span>
+        </div>
+        <p class="radar-take-text"><strong>A lot more people will produce code, and most of them won't know if it's good or bad.</strong> They will prompt and ship. People with zero engineering background will build things. Software development will get attention from every industry. The question is not whether they can build it. The question is what happens when it breaks.<span class="radar-take-update"> Update Mar 2026: All I see on LinkedIn and other major platforms is AI slop. I miss human content and authentic voices.</span></p>
+      </div>
+      <div class="radar-take">
+        <div class="radar-take-meta">
+          <span class="radar-take-num">08</span>
+          <span class="radar-take-date">Dec 2023</span>
+        </div>
+        <p class="radar-take-text"><strong>AI for developer tooling is overhyped and won't be used primarily in production.</strong> Tested GitHub Copilot extensively. Interesting for the first month, then it got in the way. Nice to have, not a fundamental shift.<span class="radar-take-update"> Update Nov 2025: I was wrong. We use it wherever it makes sense. It has become incredibly good and way better than expected.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ CONTACT ══════ -->
+<section id="contact" data-screen-label="04 Contact">
+  <div class="sec-head rv">
+    <span class="sec-num">04</span>
+    <span class="sec-title">CONTACT</span>
+    <span class="sec-desc">Berlin. Open to conversations about AI, architecture, engineering and Döner Kebab.</span>
+  </div>
+
+  <div class="contact-grid">
+    <a href="https://www.linkedin.com/in/arno-matzpohl/" target="_blank" rel="noopener" class="c-link rv d1">
+      <div class="c-platform">Professional Network</div>
+      <div class="c-name">LINKEDIN</div>
+      <div class="c-handle">arno-matzpohl</div>
+      <div class="c-arrow">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M1 1h14v14M1 15L15 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </div>
+    </a>
+    <a href="https://medium.com/@arno.matzpohl/" target="_blank" rel="noopener" class="c-link rv d2">
+      <div class="c-platform">Writing &amp; Articles</div>
+      <div class="c-name">MEDIUM</div>
+      <div class="c-handle">@arno.matzpohl</div>
+      <div class="c-arrow">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M1 1h14v14M1 15L15 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </div>
+    </a>
+    <a href="mailto:arnomatzpohl.dev@gmail.com" class="c-link rv d3">
+      <div class="c-platform">Direct Message</div>
+      <div class="c-name">EMAIL</div>
+      <div class="c-handle">arnomatzpohl.dev@gmail.com</div>
+      <div class="c-arrow">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M1 1h14v14M1 15L15 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Arno Matzpohl</span>
+  <span>Software Engineer · Berlin, Germany</span>
+  <span>Mercedes-Benz Tech Innovation</span>
+</footer>
+
+<script src="js/cursor.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/grain.js"></script>
+
+
+
+</body></html>

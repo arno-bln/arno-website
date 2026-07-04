@@ -1,0 +1,201 @@
+// Custom cursor dot, face states, speech bubble, rainbow & label
+
+#cur {
+  position: fixed;
+  width: var(--cur-size, 8px);
+  height: var(--cur-size, 8px);
+  border-radius: 50%;
+  background: var(--accent);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width .1s var(--ease), height .1s var(--ease), box-shadow .5s var(--ease);
+
+  // normal breathing — very subtle
+  &:not(.clicked):not(.idle) { animation: breathe 3.8s ease-in-out infinite; }
+
+  // idle: grow + show face
+  &.idle {
+    width: 44px;
+    height: 44px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5), 0 1px 4px rgba(0, 0, 0, 0.3);
+    animation: breathe-idle 3.5s ease-in-out infinite;
+
+    #cur-face {
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity .3s .22s, transform .45s .22s var(--ease);
+    }
+  }
+
+  // intro pin: larger dot, locked position via JS
+  &.intro-pin {
+    width: 52px !important;
+    height: 52px !important;
+    transition: none !important;
+
+    #cur-face {
+      opacity: 1 !important;
+      transform: scale(1) !important;
+    }
+  }
+
+  // click pulse
+  &.clicked { animation: dot-click .42s var(--ease) forwards; }
+
+  // wink — left eye collapses
+  &.wink #cur-face svg circle:first-of-type { transform: scaleY(0.08); }
+
+  // tongue out
+  &.tongue #cur-tongue { opacity: 1; transform: scaleY(1) translateY(0); }
+
+  // surprised — eyes wide on fast scroll
+  &.surprised #cur-face svg circle {
+    transform: scale(1.5);
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.07s ease;
+  }
+
+  // sleeping — eyes closed, droopy mouth
+  &.sleeping #cur-face svg {
+    circle {
+      transform: scaleY(0.22);
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.55s ease;
+    }
+    path {
+      d: path('M7 12.5 Q10 11.5 13 12.5');
+      stroke-width: 2;
+    }
+  }
+}
+
+#cur-face {
+  color: var(--bg);
+  line-height: 0;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  transform: scale(0.2);
+  transition: opacity .1s, transform .15s var(--ease); // fast out
+  flex-shrink: 0;
+
+  svg circle:first-of-type {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform .1s ease-in-out;
+  }
+  svg path { transition: d 0.5s ease, stroke-width 0.3s ease; }
+}
+
+#cur-tongue {
+  opacity: 0;
+  transform: scaleY(0) translateY(-1px);
+  transform-box: fill-box;
+  transform-origin: top center;
+  transition: opacity 0.2s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+body:has(a:hover, .proj-row:hover) #cur:not(.idle) { width: 14px; height: 14px; }
+
+@keyframes breathe {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50%      { transform: translate(-50%, -50%) scale(1.18); }
+}
+@keyframes breathe-idle {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50%      { transform: translate(-50%, -50%) scale(1.06); }
+}
+@keyframes dot-click {
+  0%   { transform: translate(-50%, -50%) scale(1); }
+  25%  { transform: translate(-50%, -50%) scale(3.2); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+// rainbow border — secret easter egg
+#cur-rainbow {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #ff0080, #ff8c00, #ffe600, #00fb60, #00c8ff, #8a2be2, #ff0080);
+  opacity: 0;
+  filter: blur(2.5px);
+  transition: opacity .7s var(--ease);
+  transform: translate(-50%, -50%);
+
+  &.vis { opacity: 0.42; animation: rainbow-spin 1.0s linear infinite; }
+}
+@keyframes rainbow-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+// speech bubble
+#cur-bubble {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10000;
+  background: rgba(22, 20, 42, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(155, 115, 255, 0.35);
+  border-radius: 14px;
+  padding: 9px 16px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #f0f0ff;
+  white-space: nowrap;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(155, 115, 255, 0.18);
+  transform: translate(-50%, calc(-100% - 22px)) scale(0.85);
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.5);
+
+  &.vis { opacity: 1; transform: translate(-50%, calc(-100% - 22px)) scale(1); }
+  &.sticky { opacity: 1 !important; } // keep pinned during sleep
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 9px;
+    height: 9px;
+    background: rgba(22, 20, 42, 0.92);
+    border-right: 1px solid rgba(155, 115, 255, 0.35);
+    border-bottom: 1px solid rgba(155, 115, 255, 0.35);
+  }
+}
+
+// hide custom cursor on touch / coarse-pointer devices (phones, tablets)
+@media (pointer: coarse) {
+  #cur, #cur-rainbow, #cur-bubble, #cur-label { display: none !important; }
+}
+
+// cursor label
+#cur-label {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9996;
+  font-family: var(--mono);
+  font-size: .5rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  transform: translate(18px, -4px);
+  opacity: 0;
+  transition: opacity .18s var(--ease);
+  white-space: nowrap;
+
+  &::before { content: '['; margin-right: .25em; opacity: .5; color: var(--fg3); }
+  &::after  { content: ']'; margin-left: .25em; opacity: .5; color: var(--fg3); }
+  &.vis { opacity: 1; }
+}

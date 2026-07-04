@@ -1,0 +1,69 @@
+# Arno Matzpohl
+
+> Software Engineer and AI Engineer at Mercedes-Benz Tech Innovation GmbH in Berlin, Germany. Specialising in backend systems (Kotlin, Spring Boot), cloud infrastructure (AWS, Kubernetes), and enterprise AI tooling including MCP servers, multi-agent systems, AI coaching and adoption.
+
+Arno began his career with a three-year Ausbildung (vocational training) as Fachinformatiker für Anwendungsentwicklung at Daimler TSS GmbH (now Mercedes-Benz Tech Innovation) starting September 2020. He completed the programme in January 2023 (in 2 years and 4 months) and immediately transitioned to a permanent Software Engineer role at the same company. He is currently the AI lead within his team, driving AI adoption across departments and building production AI infrastructure.
+
+Key facts:
+- Location: Berlin, Germany
+- Employer: Mercedes-Benz Tech Innovation GmbH (MBTI)
+- Role: Software Engineer & AI Engineer
+- Specialisation: Backend systems, enterprise AI tooling, multi-agent systems, MCP servers
+- Core languages: Kotlin, TypeScript, Java, Node.js
+- Backend: Spring Boot, Gradle, REST APIs, Caching (Redis), Authentication (JWT, OAuth2)
+- Cloud & DevOps: AWS, Docker, Kubernetes, GitHub Actions, CI/CD
+- AI & Agents: MCP (Model Context Protocol), Mastra.ai, A2A, HITL, OpenAI, Anthropic, Google Gemini, local LLMs (e.g. Qwen), Ollama, n8n, GitHub Copilot
+- Testing: JUnit, Mutation Testing (Pitest), Pact testing
+- Frontend: TypeScript, React, Node.js, NPM, Usability Tests, UX Design
+- Email: arnomatzpohl.dev@gmail.com
+
+## Profile
+
+- [Portfolio](https://arnomatzpohl.dev/): Full personal website — career history, tech stack, featured projects, and contact information
+- [Full content (Markdown)](https://arnomatzpohl.dev/index.html.md): Complete machine-readable version of the portfolio in plain Markdown
+
+## Career
+
+- Jan 2023–present: Software Engineer & AI Engineer — Mercedes-Benz Tech Innovation GmbH, Berlin
+  - Backend development on vehicle configuration infrastructure using Kotlin and Spring Boot
+  - AI lead role: AI Adoption Framework authorship, cross-department AI strategy, AI coaching
+  - Working on clean architecture initiatives
+  - Created the central MCP server for car configurations (TypeScript, official MCP SDK, enterprise auth, Redis, TOON framework)
+  - Building multi-agent system with A2A, HITL, and self-learning (TypeScript, Mastra.ai)
+  - Works internationally with engineering teams and stakeholders across multiple countries
+- Sep 2020–Jan 2023: Ausbildung Fachinformatiker für Anwendungsentwicklung — Daimler TSS GmbH (now MBTI), Stuttgart
+  - Three-year Ausbildung as a software developer
+  - Worked with colleagues in Malaysia and India
+  - Final project: Datadog webhook connector platform integrating ServiceNow, MS Teams, Mattermost for automated alerting for multiple teams in Mercedes-Benz in a central platform
+
+## Tech Stack
+
+- Backend: Kotlin, Spring Boot, Gradle, Java, Python, Node.js, TypeScript
+- Cloud & DevOps: AWS, Docker, Kubernetes, GitHub Actions, CI/CD
+- AI & Agents: MCP, Mastra.ai, A2A, HITL, OpenAI API, Anthropic API, Google Gemini, local LLMs, Ollama, n8n, GitHub Copilot
+- Testing: JUnit, Mutation Testing (Pitest), Pact testing
+- Data & Messaging: Redis, PostgreSQL, REST APIs, Neo4j, pgvector
+- Tools: Git, Datadog, GitHub, Obsidian
+- Frontend: TypeScript, React, Node.js, NPM, Usability Tests, UX Design
+
+## Projects
+
+- AI Support Agent (Q2/2026, ongoing): Central support agent for a car configuration support team built on Mastra. A2A protocol, modular connectors, persistent agent memory with self-improvement loops. Lead Engineer.
+- Mercedes-Benz Vehicle Configuration Backend (Q3/2023, ongoing): Single source of truth for vehicle configuration data at enterprise scale. Serves dealer systems, official website, car ordering workflows and dozens of downstream services globally. Billions of requests per year. Kotlin, Spring Boot, Kubernetes, Docker, Hazelcast, AWS.
+- Mercedes-Benz Central MCP Server (Q4/2025, ongoing): One of the first officially approved MCP servers inside Mercedes-Benz. Serves live vehicle configuration data to AI agents and LLM tooling globally. TypeScript, MCP SDK, Redis, enterprise SSO, TOON framework. Lead Engineer and Product Owner.
+- Shadow Validation Engine: Zero-risk production validation system running a new data source in parallel to legacy on every live API request. Real-time diff calculation, live dashboards, configurable by market and model. Kotlin, Spring Boot, Datadog. Lead Engineer.
+- Enterprise Datadog Webhook Platform (Q3/2022, ongoing): Self-service platform for teams to create and manage Datadog webhook connectors to ServiceNow, MS Teams, Mattermost. Built as a plugin for the central internal developer platform. Used company-wide across Mercedes-Benz.
+- EV Route Energy Prediction (2022): Predictive energy consumption model for EV routes, fusing real-time signals: weather, topology, battery temperature, driving profile, and more.
+- Mercedes-Benz Sales Platform Feedback App (2020–2022): Feedback platform embedded across the central Mercedes-Benz Sales Platform. Admin dashboard, statistics, built-in chat. React, TypeScript, Java, Spring Boot. Trainee Developer.
+
+## Writing
+
+- [Medium](https://medium.com/@arno.matzpohl): Technical articles on AI, local LLMs, and software engineering. Includes article on running Qwen 3 locally.
+
+## Contact
+
+- Email: arnomatzpohl.dev@gmail.com
+- LinkedIn: https://www.linkedin.com/in/arno-matzpohl/
+- Medium: https://medium.com/@arno.matzpohl
+- GitHub: https://github.com/arno-bln
+- Website: https://arnomatzpohl.dev

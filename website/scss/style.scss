@@ -1,0 +1,13 @@
+// ===================================================================
+// Arno Matzpohl — portfolio styles
+// Structured SCSS source. Compiled to ../css/main.css (see package.json).
+// The plain css/style.css is kept as a standalone backup.
+// @font-face declarations remain inline in index.html.
+// ===================================================================
+
+@use 'base';
+@use 'cursor';
+@use 'layout';
+@use 'content';
+@use 'overlays';
+@use 'responsive';

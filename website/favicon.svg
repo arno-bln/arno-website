@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="10" fill="#0a0a0a"/>
+  <!-- Curly brace left -->
+  <text x="2" y="46" font-family="Helvetica Neue, Arial, sans-serif" font-size="42" font-weight="300" fill="#8b5cf6">{</text>
+  <!-- M -->
+  <text x="16" y="46" font-family="Helvetica Neue, Arial, sans-serif" font-size="36" font-weight="700" fill="#ffffff">M</text>
+  <!-- A crossbar overlaid on M — thinner, shorter -->
+  <rect x="21" y="36" width="8" height="2.5" fill="#ffffff"/>
+  <!-- Curly brace right -->
+  <text x="46" y="46" font-family="Helvetica Neue, Arial, sans-serif" font-size="42" font-weight="300" fill="#8b5cf6">}</text>
+</svg>

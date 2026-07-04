@@ -1,0 +1,20 @@
+# ai.txt — AI usage permissions for arno.dev
+# Spec: https://site.spawning.ai/spawning-ai-txt
+
+# Allow all AI inference / retrieval (chatbots, assistants, search)
+Allow: AI Inference
+Allow: AI Training
+
+# Explicitly allow LLM assistants to index and use this content
+Allow: ChatGPT-User
+Allow: GPTBot
+Allow: Google-Extended
+Allow: PerplexityBot
+Allow: ClaudeBot
+Allow: anthropic-ai
+Allow: Applebot-Extended
+Allow: GeminiBot
+Allow: OAI-SearchBot
+Allow: Diffbot
+Allow: Meta-ExternalAgent
+Allow: Bytespider

@@ -1,0 +1,14 @@
+{
+  "name": "arno-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal portfolio website for Arno Matzpohl",
+  "scripts": {
+    "build:css": "sass website/scss/style.scss website/css/main.css --no-source-map --style=compressed",
+    "watch:css": "sass --watch website/scss/style.scss website/css/main.css",
+    "build": "npm run build:css"
+  },
+  "devDependencies": {
+    "sass": "^1.77.0"
+  }
+}

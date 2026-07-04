@@ -1,0 +1,116 @@
+// Coffee scroll progress, top fade, scroll progress bar, grain overlay
+
+// ── COFFEE PROGRESS ──
+#coffee-progress {
+  position: fixed;
+  right: 1.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  pointer-events: none;
+  height: 260px;
+  border-radius: 24px;
+  padding: 1.2rem 0.6rem;
+}
+.cp-track {
+  position: absolute;
+  right: 11px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(240, 238, 255, 0.1);
+}
+.cp-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0%;
+  background: linear-gradient(to bottom, var(--accent), oklch(62% 0.18 50));
+  transition: height .14s linear;
+}
+.cp-stage {
+  position: absolute;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  &.active .cp-icon { color: var(--accent); animation: cp-pulse 2.5s ease-in-out infinite; }
+  &.done .cp-icon { color: oklch(58% 0.13 285); }
+  &:last-child.active .cp-icon { color: oklch(72% 0.18 50); }
+
+  // only active label is visible — no overlap
+  &.active .cp-label { opacity: 1; }
+  &.done .cp-label { color: rgba(240, 238, 255, 0.5); }
+  &:last-child.active .cp-label { color: oklch(78% 0.16 50); }
+}
+.cp-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: rgba(240, 238, 255, 0.2);
+  transition: color .4s var(--ease);
+}
+.cp-label {
+  font-family: var(--mono);
+  font-size: .6rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  order: -1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s var(--ease), color .4s var(--ease);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 1), 0 0 20px rgba(0, 0, 0, 0.8);
+  color: var(--fg);
+}
+@keyframes cp-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@media (max-width: 960px) { #coffee-progress { display: none; } }
+
+// ── TOP FADE ──
+#top-fade {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 130px;
+  pointer-events: none;
+  z-index: 99;
+  background: linear-gradient(to bottom,
+    rgba(8, 7, 15, 0.95) 0%,
+    rgba(8, 7, 15, 0.60) 45%,
+    transparent 100%
+  );
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  mask-image: linear-gradient(to bottom, black 25%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 25%, transparent 100%);
+}
+
+// ── SCROLL PROGRESS ──
+#progress { display: none; }
+#progress-hidden {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 9999;
+  pointer-events: none;
+}
+
+// ── GRAIN OVERLAY ──
+#grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  filter: url(#grain-filter);
+  opacity: .06;
+  background: #ffffff;
+}
